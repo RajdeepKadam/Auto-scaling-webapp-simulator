@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Auto Scaling Web App Simulation — Load Balancer Dashboard" />
+  <title>Auto Scaling Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">⚡</div>
+          <div>
+            <h1>Auto Scaling Simulator</h1>
+            <p class="subtitle">Cloud Load Balancer Dashboard</p>
+          </div>
+        </div>
+        <div class="header-stats">
+          <div class="header-stat">
+            <span class="header-stat-value" id="totalRequestsStat">0</span>
+            <span class="header-stat-label">Total</span>
+          </div>
+          <div class="header-stat">
+            <span class="header-stat-value" id="successRateStat">100%</span>
+            <span class="header-stat-label">Success</span>
+          </div>
+          <div class="header-stat">
+            <span class="header-stat-value" id="algorithmStat">Round-Robin</span>
+            <span class="header-stat-label">Algorithm</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Server Status -->
+      <section class="panel servers-panel">
+        <div class="panel-header">
+          <h2>🖥️ Server Pool</h2>
+          <button class="btn btn-ghost" id="refreshServersBtn">↻ Refresh</button>
+        </div>
+        <div class="servers-grid" id="serversGrid"></div>
+      </section>
+
+      <!-- Controls -->
+      <section class="panel controls-panel">
+        <div class="panel-header"><h2>🚀 Traffic Controls</h2></div>
+        <div class="controls-grid">
+          <button class="btn btn-primary btn-lg" id="sendRequestBtn">📨 Send Request</button>
+          <button class="btn btn-accent btn-lg" id="simulateBtn">⚡ Simulate High Traffic</button>
+          <div class="traffic-config">
+            <label for="requestCount">Requests: <span id="requestCountValue">50</span></label>
+            <input type="range" id="requestCount" min="10" max="100" value="50" />
+          </div>
+          <div class="traffic-config">
+            <label for="requestDelay">Delay (ms): <span id="requestDelayValue">50</span></label>
+            <input type="range" id="requestDelay" min="0" max="500" value="50" step="10" />
+          </div>
+        </div>
+        <div class="progress-section" id="progressSection" style="display:none;">
+          <div class="progress-header">
+            <span id="progressLabel">Sending...</span>
+            <span id="progressCount">0/0</span>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+        </div>
+      </section>
+
+      <!-- Distribution Chart -->
+      <section class="panel chart-panel">
+        <div class="panel-header">
+          <h2>📊 Load Distribution</h2>
+          <button class="btn btn-ghost" id="clearStatsBtn">Clear</button>
+        </div>
+        <div class="chart-container">
+          <div class="bar-chart" id="barChart">
+            <div class="bar-group">
+              <div class="bar-wrapper"><div class="bar bar-server1" id="bar1"></div></div>
+              <span class="bar-label">Server 1</span>
+              <span class="bar-value" id="barValue1">0</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-wrapper"><div class="bar bar-server2" id="bar2"></div></div>
+              <span class="bar-label">Server 2</span>
+              <span class="bar-value" id="barValue2">0</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-wrapper"><div class="bar bar-failed" id="barFailed"></div></div>
+              <span class="bar-label">Failed</span>
+              <span class="bar-value" id="barValueFailed">0</span>
+            </div>
+          </div>
+          <div class="chart-stats">
+            <div class="chart-stat"><span>Avg Response</span><strong id="avgResponse">0ms</strong></div>
+            <div class="chart-stat"><span>Max Response</span><strong id="maxResponse">0ms</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Response Log -->
+      <section class="panel log-panel">
+        <div class="panel-header">
+          <h2>📝 Response Log</h2>
+          <div class="log-actions">
+            <span class="log-count" id="logCount">0 entries</span>
+            <button class="btn btn-ghost" id="clearLogBtn">Clear</button>
+          </div>
+        </div>
+        <div class="log-container" id="logContainer">
+          <div class="log-empty"><p>No requests yet. Click <strong>Send Request</strong> to begin.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Load Balancer <code>:4000</code> · Server 1 <code>:5002</code> · Server 2 <code>:5001</code></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

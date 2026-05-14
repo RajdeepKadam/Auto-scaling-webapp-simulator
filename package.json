@@ -1,0 +1,18 @@
+{
+  "name": "auto-scaling-simulation",
+  "version": "1.0.0",
+  "description": "Auto Scaling Web App Simulation with Load Balancer",
+  "scripts": {
+    "server1": "node server1/index.js",
+    "server2": "node server2/index.js",
+    "loadbalancer": "node loadbalancer/index.js",
+    "start-all": "concurrently \"npm run server1\" \"npm run server2\" \"npm run loadbalancer\"",
+    "dev": "concurrently --names S1,S2,LB --prefix-colors cyan,magenta,yellow \"npm run server1\" \"npm run server2\" \"npm run loadbalancer\""
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "axios": "^1.6.0",
+    "concurrently": "^8.2.0"
+  }
+}
